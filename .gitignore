@@ -1,0 +1,124 @@
+# ==========================================
+# Root & System General
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDEs and Editors
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==========================================
+# Backend (Python / uv / SQLite)
+# ==========================================
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+ActiveState.venv/
+
+# uv Cache
+.uv/
+
+# Python Runtime & Compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Environment secrets
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# SQLite Databases & Temporary Log Files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.db
+
+# Dynamic Data & Uploaded Datasets (Prevent committing large CSVs/datasets)
+backend/app/uploads/
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.pkl
+*.pickle
+
+# ==========================================
+# Frontend (Node.js / Next.js)
+# ==========================================
+
+# Dependency directory
+node_modules/
+
+# Next.js build and export outputs
+.next/
+out/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Production build logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Frontend environment secrets
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
+frontend/.env.test.local
+!frontend/.env.example
+
+# Testing
+coverage/
+.nyc_output
+
+# Cypress / Playwright
+cypress/screenshots/
+cypress/videos/
+playwright-report/
+test-results/
