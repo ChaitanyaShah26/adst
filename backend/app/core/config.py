@@ -4,9 +4,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./adst.db"
+    UPLOAD_DIR: str = "uploads"
     
     GROQ_API_KEY: str | None = None
     GEMINI_API_KEY: str | None = None
+    
+    DEFAULT_LLM_PROVIDER: str = "groq"
     
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), ".env"),
@@ -15,3 +18,5 @@ class Settings(BaseSettings):
     )
 
 settings = Settings()
+
+os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
