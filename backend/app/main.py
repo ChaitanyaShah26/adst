@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.database import init_db
 from app.api.router import api_router
+from app.core.config import settings
 
 
 @asynccontextmanager
@@ -19,7 +20,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  
+    allow_origins=settings.frontend_urls,  
     allow_credentials=True,
     allow_headers=["*"],
     allow_methods=["*"],

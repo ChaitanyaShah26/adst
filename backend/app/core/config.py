@@ -10,6 +10,16 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str | None = None
     
     DEFAULT_LLM_PROVIDER: str = "groq"
+
+    FRONTEND_URLS: str = "http://localhost:3000"
+
+    @property
+    def frontend_urls(self) -> list[str]:
+        return [
+            url.strip()
+            for url in self.FRONTEND_URLS.split(",")
+            if url.strip()
+        ]
     
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), ".env"),
