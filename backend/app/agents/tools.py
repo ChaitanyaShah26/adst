@@ -12,6 +12,7 @@ from sklearn.metrics import accuracy_score, f1_score, r2_score, root_mean_square
 
 @tool("Dataset Profiler Tool")
 def dataset_profiler_tool(filepath: str) -> str:
+    """Profile a dataset: extract schema, dimensions, types, and target candidate."""
     if not os.path.exists(filepath):
         return json.dumps({"error": f"File not found: {filepath}"})
     try:
@@ -118,7 +119,7 @@ def automl_trainer_tool(filepath: str, problem_type: str, target_column: str) ->
             leaderboard.append({"model": "Random Forest Classifier", "score": float(rf_acc), "rank": 2})
 
             # Model 2: Logistic Regression
-            lr = LogisticRegression(max_iter=100)
+            lr = LogisticRegression(max_iter=500)
             lr.fit(X_train, y_train)
             lr_preds = lr.predict(X_test)
             lr_acc = accuracy_score(y_test, lr_preds)
