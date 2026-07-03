@@ -74,6 +74,7 @@ backend/.env.*
 *.sqlite
 *.sqlite3
 *.db
+uploads/
 
 # Dynamic Data & Uploaded Datasets (Prevent committing large CSVs/datasets)
 backend/app/uploads/
